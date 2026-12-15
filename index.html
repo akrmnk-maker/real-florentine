@@ -62,7 +62,7 @@
     .hero-copy { color:var(--muted); font-size:16px; max-width:560px; margin:0 0 34px; }
     .button {
       display:inline-flex; align-items:center; gap:14px; padding:15px 21px; border:1px solid rgba(182,164,255,.42);
-      border-radius:4px; color:#fff; font-size:12px; font-weight:700; letter-spacing:.04em;
+      border-radius:4px; color:#fff; font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.04em; cursor:pointer;
       background:linear-gradient(135deg,rgba(138,109,241,.22),rgba(138,109,241,.06));
       transition:transform .2s ease, background .2s ease, border-color .2s ease;
     }
@@ -117,14 +117,10 @@
     .price-description { color:var(--muted); font-size:12px; line-height:1.85; margin:24px 0 0; }
     .price-details h3 { font-size:18px; font-weight:600; margin:0 0 12px; }
     .price-details p { color:var(--muted); font-size:13px; line-height:1.9; margin:0 0 24px; }
-    .repeat { padding-top:20px; border-top:1px solid var(--border); }
-    .repeat strong { color:var(--text); }
     .format { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:54px; }
     .format-item { border-top:1px solid var(--border); padding:22px 8px 0 0; }
     .format-item h3 { font-size:14px; font-weight:600; margin:0 0 8px; }
     .format-item p { color:var(--muted); font-size:12px; margin:0; }
-    .final-cta { text-align:center; background:radial-gradient(ellipse at 50% 100%,rgba(111,82,205,.14),transparent 55%); }
-    .final-cta .section-intro { margin:0 auto 30px; }
     .telegram { color:var(--accent-light); border-bottom:1px solid rgba(182,164,255,.45); padding-bottom:3px; }
     footer { padding:30px 0; border-top:1px solid var(--border); color:#777482; font-size:10px; }
     .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
@@ -158,7 +154,42 @@
     .offer-dialog ul { padding-left:22px; margin:8px 0 14px; }
     .offer-subtitle { color:var(--muted)!important; margin-top:0!important; }
     .offer-meta { color:var(--muted)!important; font-size:11px!important; }
-    body.offer-open { overflow:hidden; }
+    body.offer-open, body.contact-open { overflow:hidden; }
+    .contact-modal {
+      position:fixed; inset:0; z-index:21; display:none; align-items:center; justify-content:center;
+      padding:24px; background:rgba(5,5,9,.82); backdrop-filter:blur(8px);
+    }
+    .contact-modal.is-open { display:flex; }
+    .contact-dialog {
+      width:min(900px,100%); max-height:min(86vh,820px); overflow:auto; position:relative;
+      padding:clamp(24px,5vw,46px); background:#181820; border:1px solid rgba(182,164,255,.28);
+      box-shadow:0 24px 100px rgba(0,0,0,.55); border-radius:5px;
+    }
+    .contact-dialog h2 { font-size:clamp(25px,4vw,36px); margin:0 48px 10px 0; }
+    .contact-intro { color:var(--muted); font-size:13px; margin:0 0 26px; }
+    .contact-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .contact-card {
+      min-width:0; padding:22px; background:#111117; border:1px solid rgba(255,255,255,.08);
+      display:flex; flex-direction:column; align-items:flex-start; gap:12px;
+      transition:border-color .2s ease, background .2s ease;
+    }
+    .contact-card:hover { border-color:rgba(182,164,255,.3); background:#1c1a27; }
+    .contact-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; }
+    .contact-card h3 { margin:0; color:var(--text); font-size:16px; font-weight:600; }
+    .vpn-label { color:#B6A4FF; background:rgba(138,109,241,.12); border:1px solid rgba(182,164,255,.2); border-radius:3px; padding:5px 7px; font-size:9px; line-height:1.3; white-space:nowrap; }
+    .vpn-label.no-vpn { color:#B7C9B9; background:rgba(110,150,118,.1); border-color:rgba(150,190,158,.18); }
+    .contact-card p { color:var(--muted); font-size:11px; line-height:1.65; margin:0; min-height:38px; }
+    .contact-action {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-top:auto;
+      width:100%; min-height:42px; padding:10px 12px; border:1px solid rgba(182,164,255,.38);
+      border-radius:3px; color:#F2F2F5; background:rgba(138,109,241,.12); font-size:11px; font-weight:700;
+      text-align:center; transition:background .2s ease,border-color .2s ease;
+    }
+    .contact-action:hover { background:rgba(138,109,241,.24); border-color:var(--accent-light); }
+    .contact-handle { color:var(--accent-light); font-size:12px; letter-spacing:.02em; padding:2px 0; }
+    .contact-manual { color:#8F8D9A; font-size:10px; line-height:1.55; margin-top:-8px; }
+    @media (max-width:700px) { .contact-grid { grid-template-columns:1fr; } .contact-card { padding:18px; } .contact-card p { min-height:0; } }
+
 
     @media (max-width:900px) {
       .hero-grid,.philosophy-grid,.price-layout { grid-template-columns:1fr; }
@@ -210,7 +241,7 @@
         <a href="#about">Кому помогаю</a>
         <a href="#philosophy">Мой путь</a>
         <a href="#pricing">Условия</a>
-              <a class="nav-contact" href="tg://resolve?domain=RealFlorentine">Связаться ↗</a>
+              <a class="nav-contact" href="#contactModal" data-open-contact>Связаться ↗</a>
       </nav>
     </div>
   </header>
@@ -321,16 +352,12 @@
               <div><strong>20 000 ₽</strong><span>Предоплата для записи</span></div>
               <div><strong>20 000 ₽</strong><span>После встречи</span></div>
             </div>
-                            <a class="button" href="tg://resolve?domain=RealFlorentine">Обсудить встречу в приложении Telegram <span>↗</span></a>
+                            <button class="button" type="button" data-open-contact>Обсудить встречу в удобном для Вас приложении <span>↗</span></button>
             <p class="price-description">Стоимость отражает ценность моего времени, накопленного опыта и глубины знаний. Это индивидуальная работа, направленная на глубокое осмысление жизненных вопросов и переосмысление привычной картины мира.</p>
           </div>
           <div class="price-details">
             <h3>Принцип одной встречи</h3>
             <p>Одна продолжительная и глубокая беседа может помочь расставить многое по местам и получить ясное понимание того, что прежде оставалось неразрешённым. Я не создаю искусственную зависимость от регулярных встреч.</p>
-            <div class="repeat">
-              <h3>Повторная встреча</h3>
-              <p><strong>20 000 ₽</strong> — если после первой беседы вы почувствуете необходимость вернуться к разговору.</p>
-            </div>
           </div>
         </div>
         <div class="format">
@@ -341,18 +368,6 @@
       </div>
     </section>
 
-    <section class="final-cta">
-      <div class="container">
-        <div class="section-kicker">Начало разговора</div>
-        <h2>Если вы готовы услышать — начнём с разговора.</h2>
-        <p class="section-intro">Напишите лично, чтобы обсудить вашу ситуацию и согласовать время встречи.</p>
-                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px;">
-          <a class="button" href="tg://resolve?domain=RealFlorentine">Открыть приложение Telegram <span>↗</span></a>
-          <button type="button" class="button" style="background: transparent; border: 1px solid rgba(255,255,255,0.25); cursor: pointer;" onclick="navigator.clipboard.writeText('@RealFlorentine'); this.innerText='Ник @RealFlorentine скопирован ✓'; setTimeout(()=>this.innerText='Скопировать @RealFlorentine', 3000);">Скопировать @RealFlorentine</button>
-        </div>
-        <p style="margin-top: 16px; color: var(--muted); font-size: 13px;">Если приложение не открылось автоматически, скопируйте ник и вставьте в поиск Telegram</p>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -364,6 +379,43 @@
       </div>
     </div>
   </footer>
+
+  <div class="contact-modal" id="contactModal" aria-hidden="true">
+    <section class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle" tabindex="-1">
+      <button class="offer-close" type="button" id="closeContact" aria-label="Закрыть окно связи">×</button>
+      <div class="section-kicker">Связь со мной</div>
+      <h2 id="contactTitle">Выберите удобное для Вас приложение</h2>
+      <p class="contact-intro">Можно написать в любом из этих приложений. Выберите подходящий способ связи.</p>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <div class="contact-card-top">
+            <h3>ВКонтакте</h3>
+            <span class="vpn-label no-vpn">VPN не требуется</span>
+          </div>
+          <p>Напишите мне напрямую в личные сообщения ВКонтакте.</p>
+          <a class="contact-action" href="https://vk.ru/akrmnk" target="_blank" rel="noopener noreferrer">Открыть ВКонтакте <span>↗</span></a>
+        </article>
+        <article class="contact-card">
+          <div class="contact-card-top">
+            <h3>Instagram</h3>
+            <span class="vpn-label">Требуется VPN</span>
+          </div>
+          <p>Можете написать мне в Direct Instagram.</p>
+          <a class="contact-action" href="https://instagram.com/lordsanatkumara" target="_blank" rel="noopener noreferrer">Открыть Instagram <span>↗</span></a>
+        </article>
+        <article class="contact-card">
+          <div class="contact-card-top">
+            <h3>Telegram</h3>
+            <span class="vpn-label">Требуется VPN</span>
+          </div>
+          <p>Кнопка попробует открыть приложение Telegram и сразу перейти в нужный чат.</p>
+          <a class="contact-action" href="tg://resolve?domain=RealFlorentine">Открыть чат в Telegram <span>↗</span></a>
+          <div class="contact-manual">Если не хотите нажимать кнопку, найдите меня вручную:</div>
+          <div class="contact-handle">@RealFlorentine</div>
+        </article>
+      </div>
+    </section>
+  </div>
 
   <div class="offer-modal" id="offerModal" aria-hidden="true">
     <section class="offer-dialog" role="dialog" aria-modal="true" aria-labelledby="offerTitle" tabindex="-1">
@@ -390,8 +442,7 @@
         <li>Первый этап: 20 000 (двадцать тысяч) рублей — предоплата, вносимая Заказчиком для бронирования даты и времени встречи.</li>
         <li>Второй этап: 20 000 (двадцать тысяч) рублей — доплата, вносимая Заказчиком непосредственно после завершения встречи в течение 24 часов.</li>
       </ul>
-      <p>3.3. Стоимость повторной индивидуальной встречи (по желанию Заказчика) составляет 20 000 (двадцать тысяч) рублей и оплачивается в порядке 100% предоплаты.</p>
-      <p>3.4. Оплата осуществляется безналичным переводом по реквизитам, предоставленным Исполнителем в личной переписке. После получения каждого платежа Исполнитель формирует и направляет Заказчику чек из приложения «Мой налог».</p>
+      <p>3.3. Оплата осуществляется безналичным переводом по реквизитам, предоставленным Исполнителем в личной переписке. После получения каждого платежа Исполнитель формирует и направляет Заказчику чек из приложения «Мой налог».</p>
 
       <h3>4. Порядок проведения, переноса и отмены встречи</h3>
       <p>4.1. Дата, время и формат проведения встречи согласовываются сторонами индивидуально в мессенджере Telegram (@RealFlorentine).</p>
@@ -411,6 +462,36 @@
   </div>
 
   <script>
+
+    const contactModal = document.getElementById('contactModal');
+    const contactDialog = contactModal?.querySelector('.contact-dialog');
+    const closeContact = document.getElementById('closeContact');
+    const contactTriggers = document.querySelectorAll('[data-open-contact]');
+    function showContact() {
+      if (!contactModal) return;
+      contactModal.classList.add('is-open');
+      contactModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('contact-open');
+      contactDialog?.focus();
+    }
+    function hideContact() {
+      if (!contactModal) return;
+      contactModal.classList.remove('is-open');
+      contactModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('contact-open');
+      document.querySelector('[data-open-contact]')?.focus();
+    }
+    contactTriggers.forEach(trigger => trigger.addEventListener('click', event => {
+      event.preventDefault();
+      showContact();
+    }));
+    closeContact?.addEventListener('click', hideContact);
+    contactModal?.addEventListener('click', event => {
+      if (event.target === contactModal) hideContact();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && contactModal?.classList.contains('is-open')) hideContact();
+    });
 
     const offerModal = document.getElementById('offerModal');
     const offerDialog = offerModal?.querySelector('.offer-dialog');
